@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <h3 class="mb-4">Giỏ hàng</h3>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5>Sản phẩm: iPhone Flash Sale</h5>
+            <p>Giá gốc: 20.000.000 VNĐ</p>
+            <p>Mã hot: <b>IPHONE_1K</b></p>
+        </div>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <form method="post" action="/apply-voucher">
+
+        <div class="form-group">
+            <label>User ID</label>
+            <input type="number" name="userId" class="form-control" value="1">
+        </div>
+
+        <div class="form-group">
+            <label>Mã giảm giá</label>
+            <input type="text" name="voucherCode" class="form-control" value="IPHONE_1K">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Áp dụng mã</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
